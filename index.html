@@ -75,34 +75,66 @@
               </a>
             </div>
 
-            <div class="hero-metrics">
-              <div>
-                <div class="metric-value">6</div>
-                <div class="metric-label">Структурных курсов</div>
+            <div class="neu-rings-row">
+              <div class="neu-ring-card">
+                <div class="neu-ring">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="ring-track" cx="32" cy="32" r="26"></circle>
+                    <circle class="ring-fill ring-pink" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="42"></circle>
+                  </svg>
+                  <span class="neu-ring-num">6</span>
+                </div>
+                <div class="neu-ring-label">
+                  <strong>Курсов</strong>
+                  От базы до профи
+                </div>
               </div>
-              <div>
-                <div class="metric-value">30+</div>
-                <div class="metric-label">Топ-инструментов 2026</div>
-              </div>
-              <div>
-                <div class="metric-value">0 → Pro</div>
-                <div class="metric-label">Без воды и старья</div>
+
+              <div class="neu-ring-card">
+                <div class="neu-ring">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="ring-track" cx="32" cy="32" r="26"></circle>
+                    <circle class="ring-fill ring-cyan" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="26"></circle>
+                  </svg>
+                  <span class="neu-ring-num">30+</span>
+                </div>
+                <div class="neu-ring-label">
+                  <strong>Инструментов</strong>
+                  Топ стек 2026
+                </div>
               </div>
             </div>
           </div>
 
           <div class="hero-visual reveal">
-            <div class="hero-image-card" id="heroTiltCard">
-              <img src="assets/images/hero-ai.jpg" alt="Минималистичная 3D-скульптура ИИ из обсидиана, титана и стеклянной призмы" />
-              <div class="hero-floating-badge">
-                <div class="hero-badge-left">
-                  <div class="hero-badge-icon">✦</div>
+            <div class="hero-deck" id="heroTiltCard">
+              <div class="hero-image-card">
+                <img src="assets/images/hero-ai.jpg" alt="Минималистичная 3D-скульптура ИИ из обсидиана, титана и стеклянной призмы" />
+              </div>
+
+              <div class="hero-deck-controls">
+                <div class="hero-deck-meta">
                   <div>
                     <div class="hero-badge-title">AI Content &amp; Engineering Hub</div>
                     <div class="hero-badge-sub">Текст · Фото · Видео · Код · Агенты</div>
                   </div>
+                  <span class="hero-badge-tag">Edition 2026</span>
                 </div>
-                <span class="hero-badge-tag">Edition 2026</span>
+
+                <div class="neu-slider-track" aria-hidden="true">
+                  <div class="neu-slider-fill"></div>
+                  <div class="neu-slider-thumb"></div>
+                </div>
+
+                <div class="hero-deck-buttons">
+                  <div class="neu-icon-group">
+                    <a href="#courses" class="neu-icon-btn accent-heart" title="Избранные курсы">♥</a>
+                    <a href="#roadmap" class="neu-icon-btn" title="Маршрут">‹</a>
+                    <a href="#courses" class="neu-icon-btn" title="Смотреть курсы">▶</a>
+                    <a href="#lab" class="neu-icon-btn" title="Лаборатория промптов">›</a>
+                  </div>
+                  <a href="#quiz" class="btn btn-sm">Подобрать трек</a>
+                </div>
               </div>
             </div>
           </div>
@@ -230,13 +262,24 @@
     <!-- Courses Catalog -->
     <section id="courses">
       <div class="container">
-        <div class="section-header-row reveal">
-          <div class="section-header" style="margin-bottom: 0;">
-            <span class="section-label">02 / Программа обучения</span>
-            <h2 class="section-title">Все курсы по ИИ в одной системе</h2>
-            <p class="section-desc">
-              Кликни на любой курс, чтобы открыть полную программу, актуальный стек 2026 года, рабочие промпт-шаблоны и разбор главных ошибок.
-            </p>
+        <div class="section-header reveal" style="margin-bottom: 32px;">
+          <span class="section-label">02 / Программа обучения</span>
+          <h2 class="section-title">Все курсы по ИИ в одной системе</h2>
+          <p class="section-desc">
+            Кликни на любой курс, чтобы открыть полную программу, актуальный стек 2026 года, рабочие промпт-шаблоны и разбор главных ошибок.
+          </p>
+        </div>
+
+        <div class="courses-toolbar reveal">
+          <div class="neu-search-wrap">
+            <span class="neu-search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="courseSearch"
+              class="neu-search-input"
+              placeholder="Поиск: Veo, видео, промпт, Cursor, фото..."
+              aria-label="Поиск по курсам и инструментам"
+            />
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Фильтр курсов по уровню">
