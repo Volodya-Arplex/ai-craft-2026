@@ -85,7 +85,7 @@ function initAmbientCanvas() {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(232, 213, 183, ${alpha})`;
+          ctx.strokeStyle = `rgba(62, 228, 255, ${alpha})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
@@ -166,13 +166,37 @@ function initMagneticButtons() {
 // ----------------------------------------------------------------------------
 // 5. Render Courses Grid with Cursor Spotlight
 // ----------------------------------------------------------------------------
-function renderCourses(filter) {
+let currentCourseFilter = 'all';
+let currentCourseQuery = '';
+
+function renderCourses(filter = currentCourseFilter, query = currentCourseQuery) {
   const grid = document.getElementById('coursesGrid');
   if (!grid) return;
 
-  const list = filter === 'all'
+  currentCourseFilter = filter;
+  currentCourseQuery = query.trim().toLowerCase();
+
+  let list = filter === 'all'
     ? COURSES_DATA
     : COURSES_DATA.filter((c) => c.level === filter);
+
+  if (currentCourseQuery) {
+    list = list.filter((c) => {
+      const hay = [
+        c.title,
+        c.shortDesc,
+        c.levelLabel,
+        ...c.tools,
+        ...c.syllabus.map((s) => `${s.title} ${s.desc}`)
+      ].join(' ').toLowerCase();
+      return hay.includes(currentCourseQuery);
+    });
+  }
+
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="courses-empty">Ничего не найдено по запросу «${query}». Попробуй «видео», «промпт», «фото» или «Cursor».</div>`;
+    return;
+  }
 
   grid.innerHTML = list.map((course) => {
     const badgeClass =
@@ -228,9 +252,16 @@ function initCourseFilters() {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      renderCourses(btn.dataset.filter);
+      renderCourses(btn.dataset.filter, currentCourseQuery);
     });
   });
+
+  const searchInput = document.getElementById('courseSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      renderCourses(currentCourseFilter, e.target.value);
+    });
+  }
 }
 
 // ----------------------------------------------------------------------------
