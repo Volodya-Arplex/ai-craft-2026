@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI CRAFT 2026 — Полный гид и курсы по работе с ИИ</title>
+  <meta name="description" content="Актуальная система обучения ИИ в 2026 году: от первых промптов до генерации фото, видео, сайтов, приложений и автономных контент-заводов." />
+
+  <!-- Minimalist Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Interactive Ambient Canvas & Subtle Film Grain -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#top" class="brand">
+      <span class="brand-mark">AI</span>
+      <span>CRAFT · 26</span>
+    </a>
+
+    <nav aria-label="Основная навигация">
+      <ul class="nav-links">
+        <li><a href="#roadmap">Маршрут</a></li>
+        <li><a href="#courses">Курсы</a></li>
+        <li><a href="#lab">Лаборатория</a></li>
+        <li><a href="#stack">Стек 2026</a></li>
+        <li><a href="#quiz">Трек</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#courses" class="btn btn-primary btn-sm magnetic">Начать обучение</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>АКТУАЛЬНО НА 2026 · ОТ БАЗЫ ДО ПРОДАКШНА</span>
+            </div>
+
+            <h1 class="hero-title">
+              Освой ИИ системно.<br />
+              <span class="gradient-text">От промпта до своего продукта.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Вся выжимка по нейросетям в одном месте: как правильно писать промпты, генерить коммерческие фото и киношное видео, собирать сайты, приложения и ставить контент на автопилот.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#courses" class="btn btn-primary magnetic">
+                Смотреть 6 курсов
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#lab" class="btn btn-ghost magnetic">
+                Открыть лабораторию промптов
+              </a>
+            </div>
+
+            <div class="hero-metrics">
+              <div>
+                <div class="metric-value">6</div>
+                <div class="metric-label">Структурных курсов</div>
+              </div>
+              <div>
+                <div class="metric-value">30+</div>
+                <div class="metric-label">Топ-инструментов 2026</div>
+              </div>
+              <div>
+                <div class="metric-value">0 → Pro</div>
+                <div class="metric-label">Без воды и старья</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="hero-image-card" id="heroTiltCard">
+              <img src="assets/images/hero-ai.jpg" alt="Минималистичная 3D-скульптура ИИ из обсидиана, титана и стеклянной призмы" />
+              <div class="hero-floating-badge">
+                <div class="hero-badge-left">
+                  <div class="hero-badge-icon">✦</div>
+                  <div>
+                    <div class="hero-badge-title">AI Content &amp; Engineering Hub</div>
+                    <div class="hero-badge-sub">Текст · Фото · Видео · Код · Агенты</div>
+                  </div>
+                </div>
+                <span class="hero-badge-tag">Edition 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Stack Marquee -->
+    <div class="marquee-section" aria-label="Актуальный стек инструментов 2026">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-item"><strong>Google Veo 3.1</strong> · Кино и звук</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Midjourney v7</strong> · Арт-дирекшн</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Cursor &amp; Claude Code</strong> · AI-разработка</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Seedance 2.6</strong> · Мультиреференс видео</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Google Antigravity</strong> · Автономные агенты</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Kling 4.0</strong> · Пластика и мультишоты</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Ideogram &amp; Recraft</strong> · Типографика и SVG</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Runway Gen-4.5</strong> · Контроль камеры</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>ElevenLabs &amp; Suno</strong> · Голос и музыка</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>n8n + MCP</strong> · Контент-заводы</div>
+        <span class="marquee-sep"></span>
+        <!-- Duplicate for seamless loop -->
+        <div class="marquee-item"><strong>Google Veo 3.1</strong> · Кино и звук</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Midjourney v7</strong> · Арт-дирекшн</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Cursor &amp; Claude Code</strong> · AI-разработка</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Seedance 2.6</strong> · Мультиреференс видео</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Google Antigravity</strong> · Автономные агенты</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Kling 4.0</strong> · Пластика и мультишоты</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Ideogram &amp; Recraft</strong> · Типографика и SVG</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>Runway Gen-4.5</strong> · Контроль камеры</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>ElevenLabs &amp; Suno</strong> · Голос и музыка</div>
+        <span class="marquee-sep"></span>
+        <div class="marquee-item"><strong>n8n + MCP</strong> · Контент-заводы</div>
+      </div>
+    </div>
+
+    <!-- Roadmap Section: Simple to Complex -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">01 / Траектория роста</span>
+          <h2 class="section-title">От простых задач к сложным системам</h2>
+          <p class="section-desc">
+            Не пытайся выучить всё за один вечер. Иди по четырём ступеням: каждая следующая усиливает предыдущую и открывает новые деньги и возможности.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card reveal">
+            <div class="roadmap-step">
+              <span>ЭТАП 01</span>
+              <span class="roadmap-pill">Старт</span>
+            </div>
+            <h3>Мышление и Промпты</h3>
+            <p>Перестаёшь «чатиться» с ботом и начинаешь ставить точные задачи через Context Engineering и XML-структуры.</p>
+            <div class="roadmap-tags">
+              <span class="mini-tag">Роли</span>
+              <span class="mini-tag">Контекст</span>
+              <span class="mini-tag">Deep Research</span>
+            </div>
+          </article>
+
+          <article class="roadmap-card reveal">
+            <div class="roadmap-step">
+              <span>ЭТАП 02</span>
+              <span class="roadmap-pill">Контент</span>
+            </div>
+            <h3>Фото, Дизайн и Видео</h3>
+            <p>Собираешь коммерческий визуал, единых персонажей, ролики со звуком и динамичной камерой без съёмочной группы.</p>
+            <div class="roadmap-tags">
+              <span class="mini-tag">Midjourney</span>
+              <span class="mini-tag">Veo 3.1</span>
+              <span class="mini-tag">Kling</span>
+            </div>
+          </article>
+
+          <article class="roadmap-card reveal">
+            <div class="roadmap-step">
+              <span>ЭТАП 03</span>
+              <span class="roadmap-pill">Продукты</span>
+            </div>
+            <h3>Сайты и Приложения</h3>
+            <p>Вайб-кодинг с умом: проектируешь архитектуру и собираешь живые лендинги, ботов и SaaS через AI-IDE и агентов.</p>
+            <div class="roadmap-tags">
+              <span class="mini-tag">Cursor</span>
+              <span class="mini-tag">Claude Code</span>
+              <span class="mini-tag">Antigravity</span>
+            </div>
+          </article>
+
+          <article class="roadmap-card reveal">
+            <div class="roadmap-step">
+              <span>ЭТАП 04</span>
+              <span class="roadmap-pill">Масштаб</span>
+            </div>
+            <h3>Агенты и Автопилот</h3>
+            <p>Связываешь модели, голос, базы данных и постинг через n8n и MCP — строишь собственный AI контент-завод.</p>
+            <div class="roadmap-tags">
+              <span class="mini-tag">n8n</span>
+              <span class="mini-tag">MCP</span>
+              <span class="mini-tag">Multi-Agent</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Catalog -->
+    <section id="courses">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-label">02 / Программа обучения</span>
+            <h2 class="section-title">Все курсы по ИИ в одной системе</h2>
+            <p class="section-desc">
+              Кликни на любой курс, чтобы открыть полную программу, актуальный стек 2026 года, рабочие промпт-шаблоны и разбор главных ошибок.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Фильтр курсов по уровню">
+            <button class="filter-btn active" data-filter="all">Все (6)</button>
+            <button class="filter-btn" data-filter="start">Старт и База</button>
+            <button class="filter-btn" data-filter="mid">Фото и Видео</button>
+            <button class="filter-btn" data-filter="pro">Код и Агенты</button>
+          </div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+          <!-- Rendered dynamically from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Prompt Lab -->
+    <section id="lab">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">03 / Интерактивная практика</span>
+          <h2 class="section-title">Лаборатория рабочих промптов</h2>
+          <p class="section-desc">
+            Выбери направление и посмотри, из каких блоков собирается сильный промпт в 2026 году. Копируй шаблон и подставляй свою задачу.
+          </p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div class="lab-tabs" id="labTabs" role="tablist">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="lab-content">
+            <div class="lab-breakdown" id="labBreakdown">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <div class="lab-code-pane">
+              <div class="code-header">
+                <span class="code-badge" id="labBadge">Prompt Template</span>
+                <button class="copy-btn" id="labCopyBtn" type="button">
+                  <span>Скопировать</span>
+                </button>
+              </div>
+              <pre class="prompt-pre" id="labCode"></pre>
+              <div class="lab-tip" id="labTip"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026 AI Stack Matrix -->
+    <section id="stack">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">04 / Карта инструментов</span>
+          <h2 class="section-title">Что реально работает в 2026</h2>
+          <p class="section-desc">
+            Без хайпа и сотен мёртвых сервисов — только проверенные лидеры в каждой категории, на которых сегодня делают деньги и продакшн.
+          </p>
+        </div>
+
+        <div class="matrix-grid" id="matrixGrid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Track Finder Quiz -->
+    <section id="quiz">
+      <div class="container">
+        <div class="quiz-box reveal">
+          <div>
+            <span class="section-label">05 / Быстрый подбор</span>
+            <h2 class="section-title" style="margin-top: 10px;">С чего начать именно тебе?</h2>
+            <p class="section-desc" style="margin-top: 12px;">
+              Выбери главную цель на ближайший месяц — покажем оптимальную связку курсов без лишней теории.
+            </p>
+
+            <div class="quiz-options" id="quizOptions">
+              <button class="quiz-opt active" data-track="content" type="button">
+                <div class="quiz-opt-title">Фото, Видео и Контент</div>
+                <div class="quiz-opt-sub">Reels, реклама, визуал, дизайн</div>
+              </button>
+              <button class="quiz-opt" data-track="dev" type="button">
+                <div class="quiz-opt-title">Сайты и Приложения</div>
+                <div class="quiz-opt-sub">Вайб-кодинг, SaaS, боты</div>
+              </button>
+              <button class="quiz-opt" data-track="business" type="button">
+                <div class="quiz-opt-title">Бизнес и Автоматизация</div>
+                <div class="quiz-opt-sub">Агенты, n8n, экономия времени</div>
+              </button>
+              <button class="quiz-opt" data-track="zero" type="button">
+                <div class="quiz-opt-title">Полный старт с нуля</div>
+                <div class="quiz-opt-sub">Разобраться во всём по порядку</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quizResult">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">06 / Частые вопросы</span>
+          <h2 class="section-title">Коротко и по делу</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark">AI</span>
+          <span>CRAFT · 26</span>
+        </a>
+        <p class="footer-copy">Собрано специально для Володьки · Актуальный AI-стек и методология 2026</p>
+        <div class="footer-links">
+          <a href="#roadmap">Маршрут</a>
+          <a href="#courses">Курсы</a>
+          <a href="#lab">Промпты</a>
+          <a href="#stack">Стек</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Course Curriculum Modal -->
+  <div class="modal-backdrop" id="courseModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="modalPanel">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Закрыть">✕</button>
+      <div class="modal-hero">
+        <img id="modalImage" src="" alt="" />
+        <div class="modal-hero-content">
+          <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span class="course-num" id="modalNum"></span>
+            <span class="level-badge" id="modalLevel"></span>
+            <span class="course-num" id="modalDuration"></span>
+          </div>
+          <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.5rem, 3vw, 2.15rem);"></h2>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <div class="modal-section-title">Актуальный стек инструментов 2026</div>
+          <div class="course-tools" id="modalTools" style="margin-bottom: 0;"></div>
+        </div>
+
+        <div>
+          <div class="modal-section-title">Программа курса (от простого к сложному)</div>
+          <div class="syllabus-list" id="modalSyllabus"></div>
+        </div>
+
+        <div>
+          <div class="modal-section-title" id="modalPromptTitle">Рабочий шаблон промпта</div>
+          <div class="modal-prompt-box">
+            <div class="code-header" style="margin-bottom: 12px;">
+              <span class="code-badge">Готово к использованию</span>
+              <button class="copy-btn" id="modalCopyBtn" type="button">Скопировать</button>
+            </div>
+            <pre class="prompt-pre" id="modalPromptCode"></pre>
+          </div>
+        </div>
+
+        <div>
+          <div class="modal-section-title">Главные ошибки, которые сливают результат</div>
+          <div class="modal-mistakes" id="modalMistakes"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
