@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMagneticButtons();
   renderCourses('all');
   initCourseFilters();
+  renderPdfLibrary();
   initPromptLab();
   renderStackMatrix();
   initTrackQuiz();
@@ -247,6 +248,40 @@ function renderCourses(filter = currentCourseFilter, query = currentCourseQuery)
   });
 }
 
+function renderPdfLibrary() {
+  const grid = document.getElementById('libraryGrid');
+  if (!grid) return;
+
+  grid.innerHTML = COURSES_DATA.map((course) => `
+    <article class="library-card reveal visible">
+      <div class="library-head">
+        <div>
+          <span class="library-kicker">КУРС ${course.num} · ${course.levelLabel}</span>
+          <h3 class="library-title">${course.title}</h3>
+        </div>
+        <a href="${course.fullPdf}" download class="btn btn-primary btn-sm" title="Скачать полный учебник курса ${course.num}">
+          ↓ Весь PDF
+        </a>
+      </div>
+
+      <div class="library-chapters">
+        ${course.syllabus.map((ch, idx) => {
+          const chPdf = `assets/pdfs/${course.num}-ch${idx + 1}.pdf`;
+          return `
+            <div class="library-ch-row">
+              <div class="library-ch-info">
+                <span class="library-ch-title">${ch.title}</span>
+                <span class="library-ch-tag">${ch.tag}</span>
+              </div>
+              <a href="${chPdf}" download class="pdf-chip" title="Скачать PDF главы ${idx + 1}">↓ PDF</a>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </article>
+  `).join('');
+}
+
 function initCourseFilters() {
   document.querySelectorAll('.filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -470,20 +505,32 @@ function openCourseModal(courseId) {
   document.getElementById('modalDuration').textContent = course.duration;
   document.getElementById('modalTitle').textContent = course.title;
 
+  const fullPdfBtn = document.getElementById('modalFullPdfBtn');
+  if (fullPdfBtn && course.fullPdf) {
+    fullPdfBtn.href = course.fullPdf;
+    fullPdfBtn.setAttribute('download', `${course.num}-${course.id}-full.pdf`);
+  }
+
   document.getElementById('modalTools').innerHTML = course.tools
     .map((t) => `<span class="mini-tag">${t}</span>`)
     .join('');
 
   document.getElementById('modalSyllabus').innerHTML = course.syllabus
-    .map((s) => `
+    .map((s, idx) => {
+      const chPdf = `assets/pdfs/${course.num}-ch${idx + 1}.pdf`;
+      return `
       <div class="syllabus-item">
         <div class="syllabus-head">
           <span class="syllabus-title">${s.title}</span>
-          <span class="syllabus-tag">${s.tag}</span>
+          <div class="syllabus-actions">
+            <span class="syllabus-tag">${s.tag}</span>
+            <a href="${chPdf}" download class="pdf-chip" onclick="event.stopPropagation()">↓ PDF главы</a>
+          </div>
         </div>
         <p class="syllabus-desc">${s.desc}</p>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
   document.getElementById('modalPromptTitle').textContent = course.promptTitle;
   document.getElementById('modalPromptCode').textContent = course.promptCode;
