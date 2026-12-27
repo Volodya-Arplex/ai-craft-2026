@@ -3,6 +3,7 @@
 // ============================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
+  initAnimatedFavicon();
   initAmbientCanvas();
   initScrollEffects();
   initHeroTilt();
@@ -17,6 +18,114 @@ document.addEventListener('DOMContentLoaded', () => {
   initModal();
   initScrollReveal();
 });
+
+// ----------------------------------------------------------------------------
+// 0. Animated AI-DNA Browser Tab Favicon (64x64 Canvas -> DataURL)
+// ----------------------------------------------------------------------------
+function initAnimatedFavicon() {
+  const link = document.getElementById('dynamic-favicon') || (() => {
+    const el = document.createElement('link');
+    el.id = 'dynamic-favicon';
+    el.rel = 'icon';
+    document.head.appendChild(el);
+    return el;
+  })();
+
+  const size = 64;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  if (!ctx) return;
+
+  let phase = 0;
+
+  function drawFrame() {
+    phase += 0.16;
+    ctx.clearRect(0, 0, size, size);
+
+    // Rounded dark neumorphic badge
+    const r = 16;
+    ctx.beginPath();
+    ctx.moveTo(r + 3, 3);
+    ctx.lineTo(size - r - 3, 3);
+    ctx.quadraticCurveTo(size - 3, 3, size - 3, r + 3);
+    ctx.lineTo(size - 3, size - r - 3);
+    ctx.quadraticCurveTo(size - 3, size - 3, size - r - 3, size - 3);
+    ctx.lineTo(r + 3, size - 3);
+    ctx.quadraticCurveTo(3, size - 3, 3, size - r - 3);
+    ctx.lineTo(3, r + 3);
+    ctx.quadraticCurveTo(3, 3, r + 3, 3);
+    ctx.closePath();
+
+    const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+    bgGrad.addColorStop(0, '#2a2c34');
+    bgGrad.addColorStop(1, '#16171b');
+    ctx.fillStyle = bgGrad;
+    ctx.fill();
+
+    // Rotating neon gradient border
+    const gx = 32 + Math.cos(phase * 0.7) * 32;
+    const gy = 32 + Math.sin(phase * 0.7) * 32;
+    const borderGrad = ctx.createLinearGradient(gx, gy, 64 - gx, 64 - gy);
+    borderGrad.addColorStop(0, '#ff2a70');
+    borderGrad.addColorStop(0.5, '#a855f7');
+    borderGrad.addColorStop(1, '#3ee4ff');
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = borderGrad;
+    ctx.stroke();
+
+    // Animated 3D mini AI-DNA double helix inside the icon
+    const rows = 5;
+    for (let i = 0; i < rows; i++) {
+      const y = 14 + i * 9;
+      const t = phase + i * 0.95;
+      const x1 = 32 + Math.sin(t) * 14;
+      const z1 = Math.cos(t);
+      const x2 = 32 + Math.sin(t + Math.PI) * 14;
+      const z2 = Math.cos(t + Math.PI);
+
+      // Glowing rung
+      const rungGrad = ctx.createLinearGradient(x1, y, x2, y);
+      rungGrad.addColorStop(0, '#ff2a70');
+      rungGrad.addColorStop(0.5, '#c084fc');
+      rungGrad.addColorStop(1, '#3ee4ff');
+      ctx.beginPath();
+      ctx.moveTo(x1, y);
+      ctx.lineTo(x2, y);
+      ctx.strokeStyle = rungGrad;
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // Depth-sorted nucleotides
+      const pair = [
+        { x: x1, z: z1, color: '#ff2a70' },
+        { x: x2, z: z2, color: '#3ee4ff' }
+      ].sort((a, b) => a.z - b.z);
+
+      for (const n of pair) {
+        const nr = 3.2 + (n.z + 1) * 1.4;
+        ctx.beginPath();
+        ctx.arc(n.x, y, nr, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.fill();
+
+        if (n.z > 0) {
+          ctx.beginPath();
+          ctx.arc(n.x, y, nr * 0.42, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+        }
+      }
+    }
+
+    link.type = 'image/png';
+    link.href = c.toDataURL('image/png');
+  }
+
+  drawFrame();
+  setInterval(drawFrame, 130);
+}
 
 // ----------------------------------------------------------------------------
 // 1. 3D AI-DNA Double Helix + Neural Synapses Ambient Canvas
