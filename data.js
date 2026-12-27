@@ -6,6 +6,7 @@ const COURSES_DATA = [
   {
     id: 'ai-basics',
     num: '01',
+    fullPdf: 'assets/pdfs/01-ai-basics-full.pdf',
     level: 'start',
     levelLabel: 'База → Система',
     title: 'Как использовать ИИ на максимум',
@@ -66,6 +67,7 @@ const COURSES_DATA = [
   {
     id: 'prompt-engineering',
     num: '02',
+    fullPdf: 'assets/pdfs/02-prompt-engineering-full.pdf',
     level: 'start',
     levelLabel: 'База → Профи',
     title: 'Промпт-инжиниринг и Context Engineering',
@@ -127,6 +129,7 @@ const COURSES_DATA = [
   {
     id: 'ai-photo',
     num: '03',
+    fullPdf: 'assets/pdfs/03-ai-photo-full.pdf',
     level: 'mid',
     levelLabel: 'Контент · Визуал',
     title: 'Генерация Фото и AI-Дизайн',
@@ -182,6 +185,7 @@ Ultra-crisp micro-textures, natural film grain, zero plastic sheen, 8k raw photo
   {
     id: 'ai-video',
     num: '04',
+    fullPdf: 'assets/pdfs/04-ai-video-full.pdf',
     level: 'mid',
     levelLabel: 'Контент · Кино',
     title: 'Генерация Видео и AI-Кинематограф',
@@ -236,6 +240,7 @@ Ultra-crisp micro-textures, natural film grain, zero plastic sheen, 8k raw photo
   {
     id: 'ai-coding',
     num: '05',
+    fullPdf: 'assets/pdfs/05-ai-coding-full.pdf',
     level: 'pro',
     levelLabel: 'Разработка · Продукт',
     title: 'Сайты, Приложения и Программы с ИИ',
@@ -297,6 +302,7 @@ Backend/DB: Supabase (авторизация + хранение данных).
   {
     id: 'ai-automation',
     num: '06',
+    fullPdf: 'assets/pdfs/06-ai-automation-full.pdf',
     level: 'pro',
     levelLabel: 'Масштаб · Автоматизация',
     title: 'Аудио, Контент-заводы и AI-Агенты',
