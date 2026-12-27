@@ -32,10 +32,10 @@
       <ul class="nav-links">
         <li><a href="#roadmap">Маршрут</a></li>
         <li><a href="#courses">Курсы</a></li>
+        <li><a href="#library">PDF-Материалы</a></li>
         <li><a href="#lab">Лаборатория</a></li>
         <li><a href="#stack">Стек 2026</a></li>
         <li><a href="#quiz">Трек</a></li>
-        <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
 
@@ -296,6 +296,23 @@
       </div>
     </section>
 
+    <!-- Downloadable PDF Library -->
+    <section id="library">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">02.5 / Библиотека PDF · 36 файлов</span>
+          <h2 class="section-title">Все учебники и главы для скачивания</h2>
+          <p class="section-desc">
+            Не просто план, а полные методички с теорией, таблицами, промпт-шаблонами, чек-листами и домашними заданиями. Качай целиком курс или любую отдельную главу в PDF.
+          </p>
+        </div>
+
+        <div class="library-grid" id="libraryGrid">
+          <!-- Rendered dynamically from data.js -->
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Prompt Lab -->
     <section id="lab">
       <div class="container">
@@ -438,6 +455,14 @@
       </div>
 
       <div class="modal-body">
+        <div class="modal-pdf-bar">
+          <div>
+            <div class="modal-pdf-title">Полный учебник курса в PDF</div>
+            <div class="modal-pdf-sub">Все 5 глав, промпты, чек-листы и задания в одном файле</div>
+          </div>
+          <a id="modalFullPdfBtn" href="#" download class="btn btn-primary btn-sm">↓ Скачать весь курс (PDF)</a>
+        </div>
+
         <div>
           <div class="modal-section-title">Актуальный стек инструментов 2026</div>
           <div class="course-tools" id="modalTools" style="margin-bottom: 0;"></div>
