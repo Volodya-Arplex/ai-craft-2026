@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ----------------------------------------------------------------------------
-// 1. Minimalist Interactive Constellation / Grid Ambient Canvas
+// 1. 3D AI-DNA Double Helix + Neural Synapses Ambient Canvas
 // ----------------------------------------------------------------------------
 function initAmbientCanvas() {
   const canvas = document.getElementById('ambient-canvas');
@@ -29,19 +29,35 @@ function initAmbientCanvas() {
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const mouse = { x: -1000, y: -1000 };
-  const particleCount = Math.min(58, Math.floor((width * height) / 26000));
-  const particles = [];
+  const mouse = { x: width * 0.5, y: height * 0.5, active: false };
+  let smoothMouseX = width * 0.5;
+  let smoothMouseY = height * 0.5;
+  let scrollY = window.scrollY || 0;
+  let smoothScroll = scrollY;
+  let time = 0;
 
+  // Floating neural background nodes
+  const particleCount = Math.min(68, Math.floor((width * height) / 21000));
+  const particles = [];
   for (let i = 0; i < particleCount; i++) {
     particles.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      r: Math.random() * 1.4 + 0.5
+      vx: (Math.random() - 0.5) * 0.34,
+      vy: (Math.random() - 0.5) * 0.34,
+      r: Math.random() * 1.8 + 0.7,
+      hue: Math.random() > 0.5 ? 'cyan' : 'pink',
+      phase: Math.random() * Math.PI * 2
     });
   }
+
+  // Neural data pulses traveling along the DNA strands
+  const pulses = Array.from({ length: 8 }, (_, idx) => ({
+    t: Math.random(),
+    speed: 0.0022 + Math.random() * 0.0025,
+    strand: idx % 2,
+    helixIdx: idx % 2
+  }));
 
   window.addEventListener('resize', () => {
     width = canvas.width = window.innerWidth;
@@ -51,11 +67,174 @@ function initAmbientCanvas() {
   window.addEventListener('mousemove', (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+    mouse.active = true;
   });
 
+  window.addEventListener('scroll', () => {
+    scrollY = window.scrollY || 0;
+  }, { passive: true });
+
+  function drawHelix(cfg) {
+    const {
+      centerX,
+      angle,
+      radius,
+      nodeCount,
+      twistSpeed,
+      phaseOffset,
+      alphaScale,
+      helixIdx
+    } = cfg;
+
+    const span = height + 260;
+    const startY = -130;
+    const cosA = Math.cos(angle);
+    const sinA = Math.sin(angle);
+
+    // Subtle mouse parallax shift
+    const mxShift = ((smoothMouseX / width) - 0.5) * 28 * alphaScale;
+    const myShift = ((smoothMouseY / height) - 0.5) * 18 * alphaScale;
+
+    const strandA = [];
+    const strandB = [];
+
+    for (let i = 0; i < nodeCount; i++) {
+      const frac = i / (nodeCount - 1);
+      const localY = startY + frac * span;
+      const theta = frac * Math.PI * 4.4 + time * twistSpeed + smoothScroll * 0.0032 + phaseOffset;
+
+      const x1 = Math.sin(theta) * radius;
+      const z1 = Math.cos(theta); // -1..1 depth
+      const x2 = Math.sin(theta + Math.PI) * radius;
+      const z2 = Math.cos(theta + Math.PI);
+
+      // Rotate around canvas center for diagonal editorial flow
+      const cy = localY - height * 0.5;
+      const px1 = centerX + mxShift + x1 * cosA - cy * sinA;
+      const py1 = height * 0.5 + myShift + x1 * sinA + cy * cosA;
+
+      const px2 = centerX + mxShift + x2 * cosA - cy * sinA;
+      const py2 = height * 0.5 + myShift + x2 * sinA + cy * cosA;
+
+      strandA.push({ x: px1, y: py1, z: z1, frac });
+      strandB.push({ x: px2, y: py2, z: z2, frac });
+    }
+
+    // 1. Draw glowing base-pair rungs connecting the two strands
+    for (let i = 0; i < nodeCount; i++) {
+      const a = strandA[i];
+      const b = strandB[i];
+      const depthAvg = (a.z + b.z) * 0.5;
+      const rungAlpha = (0.16 + (depthAvg + 1) * 0.14) * alphaScale;
+
+      const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+      grad.addColorStop(0, `rgba(255, 42, 112, ${rungAlpha})`);
+      grad.addColorStop(0.5, `rgba(168, 85, 247, ${rungAlpha * 0.85})`);
+      grad.addColorStop(1, `rgba(62, 228, 255, ${rungAlpha})`);
+
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      // Tiny midpoint synapse dot on every second rung
+      if (i % 2 === 0) {
+        const midX = (a.x + b.x) * 0.5;
+        const midY = (a.y + b.y) * 0.5;
+        ctx.beginPath();
+        ctx.arc(midX, midY, 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${rungAlpha * 0.9})`;
+        ctx.fill();
+      }
+    }
+
+    // 2. Draw smooth backbone curves for both strands
+    const drawBackbone = (pts, rgb) => {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const depth = (p1.z + 1) * 0.5; // 0..1
+        const alpha = (0.15 + depth * 0.42) * alphaScale;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
+        ctx.lineWidth = 1.1 + depth * 1.8;
+        ctx.stroke();
+      }
+    };
+
+    drawBackbone(strandA, '255, 42, 112');
+    drawBackbone(strandB, '62, 228, 255');
+
+    // 3. Draw 3D depth-sorted nucleotide nodes
+    const allNodes = [
+      ...strandA.map((p) => ({ ...p, color: '255, 42, 112' })),
+      ...strandB.map((p) => ({ ...p, color: '62, 228, 255' }))
+    ].sort((u, v) => u.z - v.z);
+
+    for (const n of allNodes) {
+      const depth = (n.z + 1) * 0.5; // 0 (far) -> 1 (near)
+      const r = (1.8 + depth * 3.4) * alphaScale;
+      const alpha = (0.22 + depth * 0.68) * alphaScale;
+
+      // Soft outer halo for near nodes
+      if (depth > 0.45) {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${n.color}, ${alpha * 0.16})`;
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${n.color}, ${alpha})`;
+      ctx.fill();
+
+      // Bright core glint
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r * 0.42, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.85})`;
+      ctx.fill();
+    }
+
+    // 4. Draw traveling AI data pulses along this helix
+    for (const pulse of pulses) {
+      if (pulse.helixIdx !== helixIdx) continue;
+      pulse.t = (pulse.t + pulse.speed) % 1;
+      const pts = pulse.strand === 0 ? strandA : strandB;
+      const idxFloat = pulse.t * (pts.length - 1);
+      const i0 = Math.floor(idxFloat);
+      const i1 = Math.min(pts.length - 1, i0 + 1);
+      const localF = idxFloat - i0;
+
+      const px = pts[i0].x + (pts[i1].x - pts[i0].x) * localF;
+      const py = pts[i0].y + (pts[i1].y - pts[i0].y) * localF;
+      const pColor = pulse.strand === 0 ? '255, 42, 112' : '62, 228, 255';
+
+      const glow = ctx.createRadialGradient(px, py, 0, px, py, 16 * alphaScale);
+      glow.addColorStop(0, `rgba(255, 255, 255, ${0.95 * alphaScale})`);
+      glow.addColorStop(0.35, `rgba(${pColor}, ${0.7 * alphaScale})`);
+      glow.addColorStop(1, `rgba(${pColor}, 0)`);
+
+      ctx.beginPath();
+      ctx.arc(px, py, 16 * alphaScale, 0, Math.PI * 2);
+      ctx.fillStyle = glow;
+      ctx.fill();
+    }
+  }
+
   function draw() {
+    time += 0.016;
+    smoothMouseX += (mouse.x - smoothMouseX) * 0.05;
+    smoothMouseY += (mouse.y - smoothMouseY) * 0.05;
+    smoothScroll += (scrollY - smoothScroll) * 0.08;
+
     ctx.clearRect(0, 0, width, height);
 
+    // Background neural particles & interactive synapses
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += p.vx;
@@ -64,25 +243,29 @@ function initAmbientCanvas() {
       if (p.x < 0 || p.x > width) p.vx *= -1;
       if (p.y < 0 || p.y > height) p.vy *= -1;
 
-      // Subtle mouse attraction
-      const dxm = mouse.x - p.x;
-      const dym = mouse.y - p.y;
-      const distM = Math.hypot(dxm, dym);
-      if (distM < 180) {
-        p.x += dxm * 0.0022;
-        p.y += dym * 0.0022;
+      if (mouse.active) {
+        const dxm = mouse.x - p.x;
+        const dym = mouse.y - p.y;
+        const distM = Math.hypot(dxm, dym);
+        if (distM < 190) {
+          p.x += dxm * 0.0028;
+          p.y += dym * 0.0028;
+        }
       }
+
+      const pulseA = 0.24 + Math.sin(time * 2 + p.phase) * 0.14;
+      const rgb = p.hue === 'cyan' ? '62, 228, 255' : '255, 42, 112';
 
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.fillStyle = `rgba(${rgb}, ${pulseA})`;
       ctx.fill();
 
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 135) {
-          const alpha = (1 - dist / 135) * 0.11;
+        if (dist < 130) {
+          const alpha = (1 - dist / 130) * 0.12;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
@@ -91,6 +274,32 @@ function initAmbientCanvas() {
           ctx.stroke();
         }
       }
+    }
+
+    // Primary AI-DNA Double Helix (Right-side sweeping diagonal)
+    drawHelix({
+      centerX: width > 900 ? width * 0.84 : width * 0.88,
+      angle: -0.22,
+      radius: width > 900 ? 84 : 52,
+      nodeCount: 34,
+      twistSpeed: 0.75,
+      phaseOffset: 0,
+      alphaScale: 1,
+      helixIdx: 0
+    });
+
+    // Secondary Deeper AI-DNA Helix (Left-side subtle counter-twist)
+    if (width > 760) {
+      drawHelix({
+        centerX: width * 0.12,
+        angle: 0.24,
+        radius: 60,
+        nodeCount: 28,
+        twistSpeed: -0.52,
+        phaseOffset: 2.1,
+        alphaScale: 0.65,
+        helixIdx: 1
+      });
     }
 
     requestAnimationFrame(draw);
