@@ -86,7 +86,7 @@ body {
   background: #434652;
 }
 
-/* Subtle Ambient Canvas */
+/* 3D AI-DNA & Neural Synapses Ambient Canvas */
 #ambient-canvas {
   position: fixed;
   inset: 0;
@@ -94,7 +94,7 @@ body {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.25;
+  opacity: 0.72;
 }
 
 .noise-overlay {
